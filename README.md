@@ -1,66 +1,218 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🧺 Sistem Laundry
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based laundry management system built with Laravel 9 to help manage daily laundry operations, including service packages, customers, transactions, payment statuses, and laundry processing.
 
-## About Laravel
+✨ Features
+1. Authentication & Authorization
+User login and logout.
+Role-based access control.
+Separate dashboards for Admin and Cashier.
+Profile management.
+2. Admin Dashboard
+View total laundry packages.
+View total registered customers.
+View total transactions.
+Monitor total revenue from paid transactions.
+View the five latest transactions.
+Manage laundry packages (Create, Read, Update, Delete).
+3. Cashier Dashboard
+View total registered customers.
+Monitor laundry orders in progress.
+Monitor completed laundry orders.
+Track unpaid transactions.
+View the five latest transactions.
+4. Customer Management
+Add new customers.
+View customer information.
+Update customer information.
+Delete customer records.
+5. Transaction Management
+Create laundry transactions.
+Manage transaction records.
+Monitor laundry processing status.
+Track payment status.
+6. Laundry Status
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+The system supports laundry processing statuses:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+proses – Laundry is being processed.
+selesai – Laundry is completed.
+7. Payment Status
+belum lunas – Payment has not been completed.
+lunas – Payment has been completed.
+🛠️ Tech Stack
+Technology	Description
+PHP 8.0.2+	Backend programming language
+Laravel 9	PHP framework
+MySQL	Database
+Tailwind CSS 3	CSS framework
+Alpine.js	JavaScript framework
+Vite	Frontend build tool
+Laravel Breeze	Authentication scaffolding
+Laravel Sanctum	Authentication support
+📋 Requirements
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Before installing this project, make sure you have:
 
-## Learning Laravel
+PHP >= 8.0.2
+Composer
+MySQL
+Node.js and npm
+Git
+🚀 Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Follow these steps to run the project locally.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. Clone Repository
+bash
+git clone https://github.com/Nillo501/sistem_laundry.git
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Navigate to Project Directory
+bash
+cd sistem_laundry
 
-## Laravel Sponsors
+3. Install PHP Dependencies
+bash
+composer install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+4. Install JavaScript Dependencies
+bash
+npm install
 
-### Premium Partners
+5. Configure Environment
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+Copy the example environment file:
 
-## Contributing
+bash
+cp .env.example .env
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+For Windows:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+bash
+copy .env.example .env
 
-## Security Vulnerabilities
+6. Generate Application Key
+bash
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. Configure Database
 
-## License
+Open the .env file and configure your database credentials:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laundry_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+
+Create a MySQL database named laundry_db before proceeding.
+
+8. Run Database Migrations
+bash
+php artisan migrate
+
+
+If the project provides database seeders, you can also run:
+
+bash
+php artisan db:seed
+
+9. Build Frontend Assets
+
+For development:
+
+bash
+npm run dev
+
+
+Or build production assets:
+
+bash
+npm run build
+
+10. Run Laravel Development Server
+bash
+php artisan serve
+
+
+Open the application in your browser:
+
+text
+http://127.0.0.1:8000
+
+👥 User Roles
+
+The application provides two main user roles:
+
+Role	Permissions
+Admin	Manage laundry packages, customers, transactions, and view the admin dashboard
+Cashier	Manage customers and transactions, and view the cashier dashboard
+📁 Project Structure
+text
+sistem_laundry/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   ├── factories/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   ├── web.php
+│   └── auth.php
+├── storage/
+├── tests/
+├── .env.example
+├── artisan
+├── composer.json
+├── package.json
+└── README.md
+
+🔐 Access Control
+
+The application uses Laravel middleware to protect authenticated routes and restrict access based on user roles.
+
+Guest users can access the login page.
+Authenticated users are redirected to dashboards according to their roles.
+Admin-only routes are protected by the role:admin middleware.
+Cashier-only routes are protected by the role:kasir middleware.
+Customer and transaction management routes are accessible to both Admin and Cashier.
+🧪 Testing
+
+Run the application's automated tests using:
+
+bash
+php artisan test
+
+📌 Project Information
+Project Name: Sistem Laundry
+Repository: Nillo501/sistem_laundry
+Framework: Laravel 9
+Language: PHP
+Database: MySQL
+🤝 Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+Fork this repository.
+Create a new branch.
+Commit your changes.
+Push your branch.
+Submit a Pull Request.
+📄 License
+
+Please refer to the repository for licensing information.
+
+Made with ❤️ using Laravel.
